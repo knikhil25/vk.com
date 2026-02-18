@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary: 234 88 12;
+    /* #EA580C */
+}
+
+body {
+    @apply antialiased selection:bg-primary/20 selection:text-primary;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full hover:bg-primary/50 transition-colors dark:bg-zinc-800;
+}
+
+/* Animations & Transitions */
+.transition-all {
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Profile Image Hover Effect */
+#hero img {
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: all 0.5s ease-out;
+}
+
+#hero:hover img {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+/* Experience Line Gradient */
+#experience .absolute.left-1\/2 {
+    background: linear-gradient(to bottom, transparent, #e2e8f0 10%, #e2e8f0 90%, transparent);
+}
+
+.dark #experience .absolute.left-1\/2 {
+    background: linear-gradient(to bottom, transparent, #27272a 10%, #27272a 90%, transparent);
+}
