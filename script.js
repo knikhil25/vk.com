@@ -7,33 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lucide.createIcons();
     initializeScrollObserver();
-    initializeTheme();
+
     initializeTerminal();
 });
 
-/* Theme Management */
-function initializeTheme() {
-    const themeToggle = document.getElementById('theme-toggle');
-    const html = document.documentElement;
 
-    // Check for saved theme or default to light
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        html.classList.add('dark');
-    } else {
-        html.classList.remove('dark');
-    }
-
-    themeToggle.addEventListener('click', () => {
-        html.classList.toggle('dark');
-        if (html.classList.contains('dark')) {
-            localStorage.theme = 'dark';
-        } else {
-            localStorage.theme = 'light';
-        }
-        // Update icons
-        lucide.createIcons();
-    });
-}
 
 /* Terminal Interaction Business Logic */
 const TERMINAL_COMMANDS = {
@@ -42,7 +20,7 @@ const TERMINAL_COMMANDS = {
     engineering: "Deep expertise in core platform systems, distributed architecture, and automated reconciliation at billion-dollar scale.",
     reliability: "Focused on 'Operational Excellence' - implementing SLOs, distributed tracing, and self-healing infrastructure to ensure maximum uptime.",
     experience: "Leadership roles at high-scale commerce and enterprise platforms. See full timeline below.",
-    contact: "Best reached at contact@kvishalv.com or LinkedIn. Let's talk scale.",
+    contact: "Best reached at LinkedIn. Let's talk scale.",
     clear: ""
 };
 
